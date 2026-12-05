@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="LiteDevs — gaming, creativity, and game development. Code. Build. Play.">
+  <title>LiteDevs | Code. Build. Play.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: #101a2b;
+      --panel-2: #0c1524;
+      --text: #edf4ff;
+      --muted: #9aabc2;
+      --blue: #4b9cff;
+      --blue-2: #2477e8;
+      --border: rgba(148, 174, 210, .16);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(36,119,232,.16), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(36,119,232,.08), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,13,24,.84);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 11px; color: white; font-weight: 900;
+      background: linear-gradient(135deg, #69b4ff, #1766d2);
+      box-shadow: 0 8px 25px rgba(36,119,232,.28);
+    }
+    .brand span:last-child { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+    .mobile-tiktok { display: none; }
+    .menu-toggle {
+      display: none; border: 1px solid var(--border); color: var(--text);
+      background: var(--panel); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 12px; padding: 11px 17px;
+      background: var(--blue-2); color: white; font-weight: 750; transition: .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #3689f4; }
+    .button.secondary { background: rgba(255,255,255,.04); border-color: var(--border); color: var(--text); }
+    .button.secondary:hover { border-color: rgba(75,156,255,.6); background: rgba(75,156,255,.08); }
+    .hero { padding: 104px 0 88px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: #9bcaff;
+      border: 1px solid rgba(75,156,255,.25); background: rgba(75,156,255,.08);
+      padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    }
+    h1 { max-width: 850px; margin: 22px auto 16px; font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.02; letter-spacing: -.065em; }
+    .gradient-text { background: linear-gradient(90deg, #f4f8ff, #78baff 65%, #4b9cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 650px; margin: 0 auto 28px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 22px; color: #71849e; font-size: .82rem; }
+    section { padding: 76px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+    h2 { margin: 8px 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-heading p { max-width: 650px; color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: linear-gradient(145deg, rgba(16,26,43,.94), rgba(12,21,36,.94));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 23px;
+      min-height: 180px; transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(75,156,255,.42); }
+    .card-icon {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+      background: rgba(75,156,255,.12); color: #8bc4ff; font-size: 1.2rem; margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .feature {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
+      padding: 26px; border: 1px solid var(--border); border-radius: 24px;
+      background: linear-gradient(120deg, rgba(16,26,43,.98), rgba(12,21,36,.8));
+    }
+    .video-frame { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 15px; background: #05080e; border: 1px solid var(--border); }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .feature-copy p { color: var(--muted); }
+    .feature-copy .button { margin-top: 8px; }
+    .coming-soon {
+      min-height: 150px; display: grid; place-items: center; text-align: center;
+      border: 1px dashed rgba(148,174,210,.3); border-radius: var(--radius);
+      background: rgba(16,26,43,.45); padding: 24px;
+    }
+    .coming-soon strong { display: block; font-size: 1.1rem; }
+    .coming-soon span { color: var(--muted); font-size: .9rem; }
+    .about-panel {
+      padding: clamp(24px, 5vw, 42px); border-radius: 24px;
+      border: 1px solid var(--border); background: linear-gradient(135deg, rgba(18,33,54,.95), rgba(10,18,31,.95));
+    }
+    .about-panel p { color: var(--muted); max-width: 850px; }
+    .tagline { color: #9bcaff !important; font-weight: 850; letter-spacing: .13em; margin-top: 25px; }
+    .community {
+      text-align: center; padding: 48px 24px; border: 1px solid rgba(75,156,255,.25);
+      border-radius: 24px; background: radial-gradient(ellipse at top, rgba(36,119,232,.2), transparent 65%), var(--panel-2);
+    }
+    .community p { max-width: 580px; margin: 0 auto 22px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: #8192aa; font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .social-links a:hover { color: var(--blue); }
+    :focus-visible { outline: 2px solid #78baff; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        padding: 18px 22px 22px; background: #0b1423; border-bottom: 1px solid var(--border);
+        flex-direction: column; align-items: stretch; gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links .button { width: 100%; }
+      .nav-links .mobile-tiktok { display: block; color: #9bcaff; padding: 4px 0; }
+      .hero { padding: 78px 0 64px; }
+      section { padding: 58px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       LITEDEVS WEBSITE - QUICK EDIT GUIDE
+       1. SOCIAL LINKS: Find "SOCIAL LINKS" near the footer.
+       2. VIDEOS: Find "FEATURED VIDEOS" and copy a video card.
+       3. PROJECTS: Find "PROJECT CARDS" and copy a project card.
+       4. RESOURCES: Find "RESOURCE CARDS" and copy a resource card.
+       5. ABOUT: Edit the paragraphs in the ABOUT section.
+       Tip: Replace example text and URLs; keep the surrounding tags.
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="LiteDevs home">
+        <span class="brand-mark">L</span><span>Lite<span>Devs</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#content">Content</a>
+        <a href="#videos">Videos</a>
+        <a href="#projects">Projects</a>
+        <a href="#resources">Resources</a>
+        <a href="#about">About</a>
+        <a class="mobile-tiktok" href="https://www.tiktok.com/@litedevs" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a class="button" href="https://discord.com/invite/GEdxY9yKZp" target="_blank" rel="noopener noreferrer">Join Community ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <span class="eyebrow">🔷 Gaming · Creativity · Development</span>
+        <h1><span class="gradient-text">Where gaming and creation come together.</span></h1>
+        <p>Welcome to LiteDevs — a channel where gaming, creativity, and game development come together. Explore, learn, build, and play with us.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://youtube.com/@litedevs?si=p0EYaLKO4nfDdSvN" target="_blank" rel="noopener noreferrer">▶ Visit YouTube</a>
+          <a class="button secondary" href="#content">Explore LiteDevs ↓</a>
+        </div>
+        <div class="hero-note">CODE. BUILD. PLAY.</div>
+      </div>
+    </section>
+
+    <section id="content">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">What you'll find</span>
+          <h2>Made for players and creators.</h2>
+          <p>From playing games to creating them, LiteDevs brings different sides of gaming together.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">🎮</div><h3>Gameplay & Challenges</h3><p>Gameplay, experiments, challenges, and fun moments from the games we play.</p></article>
+          <article class="card"><div class="card-icon">🛠️</div><h3>Game Development</h3><p>Building games, exploring ideas, and learning how game projects come to life.</p></article>
+          <article class="card"><div class="card-icon">📚</div><h3>Tutorials & Guides</h3><p>Helpful walkthroughs, tips, and guides made to explain things clearly.</p></article>
+          <article class="card"><div class="card-icon">⚙️</div><h3>Devlogs & Updates</h3><p>Follow project progress, development experiments, and updates along the way.</p></article>
+          <article class="card"><div class="card-icon">⚡</div><h3>Shorts</h3><p>Quick gaming moments, bite-sized tips, and short-form content.</p></article>
+          <article class="card"><div class="card-icon">💬</div><h3>Podcasts & Discussions</h3><p>Conversations, opinions, and discussions about games and creativity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED VIDEOS ===================== -->
+    <section id="videos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Watch now</span>
+          <h2>Featured video.</h2>
+          <p>Check out one of the latest videos from the LiteDevs channel.</p>
+        </div>
+        <!-- To add another video later, copy the feature block below,
+             change the YouTube video ID in the embed URL, title, and watch link.
+             Keep each video ID the same in both URLs.
+        -->
+        <div class="feature">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/R1bKyarC9M8"
+              title="I Tested 10 Underrated Swords In Blox Fruits"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+          <div class="feature-copy">
+            <span class="kicker">LiteDevs on YouTube</span>
+            <h2>I Tested 10 Underrated Swords In Blox Fruits</h2>
+            <p>Watch the full video on YouTube and explore more gaming content from LiteDevs.</p>
+            <a class="button" href="https://youtu.be/R1bKyarC9M8?si=7y9lJFaqyk3FjAEH" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">What we're building</span>
+          <h2>Projects.</h2>
+          <p>A place for game projects, experiments, and creations from LiteDevs.</p>
+        </div>
+        <!-- PROJECT CARDS: Copy this card when you have a project to show.
+             Replace the title, description, and # with your project link.
+             Example:
+             <article class="card">
+               <div class="card-icon">🎮</div>
+               <h3>My Game Project</h3>
+               <p>A short description of the project.</p>
+               <a class="button secondary" href="https://example.com">View Project ↗</a>
+             </article>
+        -->
+        <div class="coming-soon"><div><strong>Projects are coming soon.</strong><span>Add project cards here when you're ready.</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== RESOURCES ===================== -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Useful links</span>
+          <h2>Resources.</h2>
+          <p>Helpful downloads, tools, and learning resources will be collected here.</p>
+        </div>
+        <!-- RESOURCE CARDS: Copy this card for each download, tool, or guide.
+             Replace the title, description, and URL.
+             Example:
+             <article class="card">
+               <div class="card-icon">📥</div>
+               <h3>Resource Name</h3>
+               <p>Explain what this resource is for.</p>
+               <a class="button secondary" href="https://example.com">Open Resource ↗</a>
+             </article>
+        -->
+        <div class="coming-soon"><div><strong>Resources are coming soon.</strong><span>Add resource cards here when you have links to share.</span></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT LITEDEVS ===================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Get to know us</span>
+          <h2>About LiteDevs.</h2>
+        </div>
+        <div class="about-panel">
+          <p>Welcome to LiteDevs — a channel where gaming, creativity, and game development come together.</p>
+          <p>From playing games and exploring new experiences to building games and sharing development progress, LiteDevs is all about gaming, creativity, and learning along the way.</p>
+          <p>Whether you're here for gameplay, development, tutorials, or entertainment, you're welcome to be part of the community.</p>
+          <p>Thanks for supporting LiteDevs!</p>
+          <p class="tagline">⚡ CODE. BUILD. PLAY.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="container">
+        <div class="community">
+          <span class="kicker">Join the journey</span>
+          <h2>Be part of the LiteDevs community.</h2>
+          <p>Stay connected, share ideas, and join the community as we keep creating and exploring.</p>
+          <a class="button" href="https://discord.com/invite/GEdxY9yKZp" target="_blank" rel="noopener noreferrer">Join our Discord ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== SOCIAL LINKS: EDIT THESE LINKS ===================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> LiteDevs. All rights reserved.</div>
+      <!-- SOCIAL LINKS: Add another <a> line here for each platform. -->
+      <div class="social-links">
+        <a href="https://youtube.com/@litedevs?si=p0EYaLKO4nfDdSvN" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://github.com/LiteDevs2" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://discord.com/invite/GEdxY9yKZp" target="_blank" rel="noopener noreferrer">Discord</a>
+      
+        <a href="https://www.tiktok.com/@litedevs" target="_blank" rel="noopener noreferrer">TikTok</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
